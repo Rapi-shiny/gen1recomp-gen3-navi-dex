@@ -22,12 +22,12 @@ Once you receive the Pokédex, open **START → NAVI-DEX**. The radar lists loca
 
 The right panel displays the selected known species' front sprite. Unknown species remain hidden.
 
-When SuperVoxel69 is active in a Gen III game, the land marker is drawn over the presented world using the voxel camera projection and the target tile's elevation. The marker may appear over objects that obscure the target tile.
+When SuperVoxel69 is active in a Gen III game, the marker is drawn over the presented world using the voxel camera projection and the target tile's elevation. The marker may appear over objects that obscure the target tile.
 The projection uses the renderer's world rectangle, including its display offsets, to keep the marker anchored as the camera moves.
 
 The field search banner and notices use the selected game frame and native window fill color as well.
 
-- Follow the radar's direction and distance on foot. An animated shadow marks the target tile on land, including in grass, caves, and desert sand. Enter that tile to start the encounter. Running nearby or riding a bike scares the Pokémon away.
+- Follow the radar's direction and distance. An animated shadow marks the target tile on land, including in grass, caves, and desert sand. On water, an animated ripple marks the target tile. Enter that tile to start the encounter. Running nearby or riding a bike scares the Pokémon away.
 - Track land species on foot, including in caves. Use Surf to track Pokémon found in water or by fishing. The radar lists Pokémon found in breakable rocks.
 - After you first open the radar, it can pick up wild Pokémon on its own. You lose the signal if you wander too far, change maps, or enter another battle.
 - After you first open the radar, each wild encounter raises that species' search rank. Ranks are stored with your save. Catching or defeating a tracked Pokémon extends its chain. The species you're chaining shows the current count. Other identified species show zero. Running away or losing the signal breaks the chain.

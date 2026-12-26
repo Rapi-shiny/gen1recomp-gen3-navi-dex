@@ -30,9 +30,41 @@ local palette = {
   ["#"] = { 0.04, 0.08, 0.07, 0.87 },
   ["*"] = { 0.40, 0.58, 0.41, 0.84 },
 }
-local images = {}
+local styles = {
+  land = { frames = frames, palette = palette, images = {} },
+  water = {
+    frames = {
+      {
+        "............",
+        "....++++....",
+        "..++....++..",
+        ".+........+.",
+        ".+........+.",
+        "..++####++..",
+        "....++++....",
+        "............",
+      },
+      {
+        "............",
+        "...++++++...",
+        ".++......++.",
+        ".+........+.",
+        ".+........+.",
+        ".++######++.",
+        "...++++++...",
+        "............",
+      },
+    },
+    palette = {
+      ["+"] = { 0.18, 0.64, 0.74, 0.85 },
+      ["#"] = { 0.05, 0.24, 0.38, 0.85 },
+    },
+    images = {},
+  },
+}
 
-local function frameImage(index)
+local function frameImage(style, index)
+  local images, frames, palette = style.images, style.frames, style.palette
   if images[index] then return images[index] end
   local rows = frames[index]
   local pixels = love.image.newImageData(#rows[1], #rows)
@@ -48,9 +80,11 @@ local function frameImage(index)
   return sprite
 end
 
-function Marker.draw(x, y, camX, camY)
+function Marker.draw(x, y, camX, camY, mode)
+  local style = styles[mode] or styles.land
+  local frames = style.frames
   local phase = 1 + math.floor(love.timer.getTime() * 4) % #frames
-  local sprite = frameImage(phase)
+  local sprite = frameImage(style, phase)
   local g = love.graphics
   g.push("all")
   g.setColor(1, 1, 1, 1)
@@ -61,7 +95,9 @@ end
 -- Draw projected pixel rows on the HUD after the voxel world is presented.
 -- The projector returns coordinates in the voxel canvas, which can differ
 -- from the window size and render resolution.
-function Marker.drawProjected(x, y, voxel, viewport, mirrored, groundY, groundShift)
+function Marker.drawProjected(x, y, voxel, viewport, mirrored, groundY, groundShift, mode)
+  local style = styles[mode] or styles.land
+  local frames, palette = style.frames, style.palette
   local w, h = voxel.size()
   if not (w and h and w > 0 and h > 0 and viewport and viewport.gameWidth > 0
       and viewport.gameHeight > 0) then return end

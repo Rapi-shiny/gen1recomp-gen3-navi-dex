@@ -206,14 +206,14 @@ return function(mod)
   end)
 
   local function markerVisible()
-    if not (trace and trace.mode == "land" and session and game and game.phase == "field"
+    if not (trace and (trace.mode == "land" or trace.mode == "water") and session and game and game.phase == "field"
         and game.session == session and session.map == trace.map and Runtime.isActive()) then return false end
     if Stack.busy() or Field.locked or Battle.isActive() then return false end
-    return Encounters.terrainAt(trace.x, trace.y) == "land"
+    return Encounters.terrainAt(trace.x, trace.y) == trace.mode
   end
 
-  local function drawLandMarker(camX, camY)
-    if markerVisible() then Marker.draw(trace.x, trace.y, camX, camY) end
+  local function drawFieldMarker(camX, camY)
+    if markerVisible() then Marker.draw(trace.x, trace.y, camX, camY, trace.mode) end
   end
 
   local voxelLibrary, voxel, voxelScene
@@ -246,12 +246,12 @@ return function(mod)
     Marker.drawProjected(trace.x, trace.y, voxel, {
       gameX = rect.vux, gameY = rect.vuy,
       gameWidth = rect.vuw, gameHeight = rect.vuh,
-    }, mirrored, groundY, groundShift)
+    }, mirrored, groundY, groundShift, trace.mode)
   end
 
   mod.events:on("game.ready", function(event)
     game = event.game
-    Marker.register(drawLandMarker)
+    Marker.register(drawFieldMarker)
   end)
 
   mod.events:on("map.entered", function(event)
