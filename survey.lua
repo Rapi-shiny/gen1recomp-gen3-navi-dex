@@ -57,14 +57,56 @@ end
 
 local ivKeys = { "hp", "atk", "def", "spa", "spd", "spe" }
 
+-- chain is the number of completed hidden encounters before this search.
+function Survey.boost(chain, random)
+  return (chain > 0 and (chain + 1) % 5 == 0) or random(1, 100) <= 4
+end
+
+function Survey.levelBonus(chain, boosted)
+  return math.floor((chain % 100) / 5) + (boosted and 10 or 0)
+end
+
+function Survey.shinyChecks(chain, boosted)
+  return 1 + (boosted and 4 or 0) + (chain == 49 and 5 or 0)
+    + (chain == 99 and 10 or 0)
+end
+
+function Survey.shinyThreshold(rank)
+  rank = math.max(0, math.min(999, math.floor(tonumber(rank) or 0)))
+  local target
+  if rank > 200 then target = rank + 600
+  elseif rank > 100 then target = 2 * rank + 400
+  else target = 6 * rank end
+  -- The game compares an integer in [0, 9999] with target / 100.
+  return math.ceil(target / 100)
+end
+
+local ivRates = {
+  {0, 0, 0}, {10, 0, 0}, {15, 10, 0},
+  {20, 15, 5}, {15, 20, 5}, {10, 25, 10},
+}
+local eggRates = {20, 50, 55, 60, 65, 80}
+local function grade(rank)
+  if rank < 5 then return 1 end
+  if rank < 10 then return 2 end
+  if rank < 25 then return 3 end
+  if rank < 50 then return 4 end
+  if rank < 100 then return 5 end
+  return 6
+end
+
 function Survey.specimen(row, spans, chain, pokemon, random)
   local span = spans[random(1, #spans)]
   local rank = row.rank
-  local bonus = math.min(5, math.floor(chain / 3))
-  if random(1, 100) <= math.min(25, rank) then bonus = bonus + 2 end
-  local wildLevel = math.min(100, random(span[1], span[2]) + bonus)
-  local quality = random(1, 100) + math.min(50, rank) + math.min(20, chain * 2)
-  local potential = quality >= 140 and 3 or quality >= 116 and 2 or quality >= 90 and 1 or 0
+  local boosted = Survey.boost(chain, random)
+  local wildLevel = math.min(100, random(span[1], span[2]) + Survey.levelBonus(chain, boosted))
+  local tier = grade(rank)
+  local index = 2
+  while index >= 0 do
+    if random(1, 100) <= ivRates[tier][index + 1] then break end
+    index = index - 1
+  end
+  local potential = math.min(3, index + (boosted and 2 or 1))
   local ivs, slots = {}, {}
   for index, key in ipairs(ivKeys) do
     ivs[key] = random(0, 30)
@@ -75,7 +117,7 @@ function Survey.specimen(row, spans, chain, pokemon, random)
   end
 
   local specialMove, moves
-  if pokemon.eggMoves and random(1, 100) <= math.min(65, 12 + rank * 2 + chain) then
+  if pokemon.eggMoves and (boosted or random(1, 100) <= eggRates[tier]) then
     local ok, eggs = pcall(pokemon.eggMoves, row.species)
     if ok and type(eggs) == "table" then
       local baseMoves = pokemon.movesAtLevel(row.species, wildLevel) or {}
@@ -95,7 +137,7 @@ function Survey.specimen(row, spans, chain, pokemon, random)
       end
     end
   end
-  return { speciesId = row.species, level = wildLevel, ivs = ivs, moves = moves }, potential, specialMove
+  return { speciesId = row.species, level = wildLevel, ivs = ivs, moves = moves }, potential, specialMove, boosted
 end
 
 return Survey

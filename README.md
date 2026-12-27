@@ -30,8 +30,12 @@ The field search banner and notices use the selected game frame and native windo
 - Follow the radar's direction and distance. An animated shadow marks the target tile on land, including in grass, caves, and desert sand. On water, an animated ripple marks the target tile. Enter that tile to start the encounter. Running nearby or riding a bike scares the Pokémon away.
 - Track land species on foot, including in caves. Use Surf to track Pokémon found in water or by fishing. The radar lists Pokémon found in breakable rocks.
 - After you first open the radar, it can pick up wild Pokémon on its own. You lose the signal if you wander too far, change maps, or enter another battle.
-- After you first open the radar, each wild encounter raises that species' search rank. Ranks are stored with your save. Catching or defeating a tracked Pokémon extends its chain. The species you're chaining shows the current count. Other identified species show zero. Running away or losing the signal breaks the chain.
-- Higher search ranks and longer chains can lead to higher-level Pokémon, better IVs, Egg Moves, and better odds of finding a Shiny. Egg Moves depend on the data Gen1Recomp imported from your game.
+- After you first open the radar, each wild encounter raises that species' search rank. Ranks are stored with your save. Catching or defeating any tracked Pokémon extends the shared chain, even when changing species. Running away or losing the signal breaks the chain.
+- The level bonus increases by 1 per 5 completed encounters, cycling back to 0 after 100. Every fifth encounter receives an additional 10 levels. Other encounters have a 4% chance of receiving this boost. Levels are capped at 100.
+- The same boost improves IV potential, guarantees an Egg Move when an eligible move exists, and adds four Shiny checks. The 50th and 100th encounters add five and ten checks respectively. Search rank determines the chance per check. Native Gen III Shiny odds remain in effect when no forced check succeeds.
+- Egg Moves depend on the data Gen1Recomp imported from your game.
+
+The level and Shiny rules are based on [Poképédia's Navi-Dex documentation](https://www.pokepedia.fr/Navi-Dex) and the [3DSRNGTool DexNav implementation](https://github.com/wwwwwwzx/3DSRNGTool/blob/master/3DSRNGTool/Gen6/DexNav.cs). The game uses Gen III Pokémon data and mechanics, so the resulting overall Shiny odds differ slightly from the remakes.
 
 The radar gradually reveals the target's level, IV potential, and either an Egg Move or its regular Ability. Pokémon use their Gen III Abilities.
 

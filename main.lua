@@ -37,11 +37,11 @@ return function(mod)
     return tonumber(cart and cart.frameType) or 0
   end
   local trace, pending, trackedBattle, notice
-  local chainSpecies, chain, quietSteps = nil, 0, 0
+  local chain, quietSteps = 0, 0
   local fastStep = false
 
   local function clearChain()
-    chainSpecies, chain = nil, 0
+    chain = 0
   end
 
   local function clearField()
@@ -117,19 +117,30 @@ return function(mod)
     end
   end
 
-  local function rollPersonality(current, encounter, rank)
-    local playerId = tonumber(current.trainerId or current.id or current.playerId)
-    local tries = 1 + math.min(4, math.floor(rank / 15)) + math.min(4, math.floor(chain / 5))
-    local secret = playerId and Catching.playerSecretId(current)
-    local personality
-    for _ = 1, tries do
-      personality = math.random(0, 65535) * 65536 + math.random(0, 65535)
-      if not playerId or Pokemon.isShiny({
-        personality = personality, otId = playerId, otSecretId = secret,
-        species = encounter.speciesId, level = encounter.level, ivs = encounter.ivs,
-      }) then break end
+  local function xor16(a, b)
+    local result, place = 0, 1
+    for _ = 1, 16 do
+      if a % 2 ~= b % 2 then result = result + place end
+      a, b, place = math.floor(a / 2), math.floor(b / 2), place * 2
     end
-    return personality
+    return result
+  end
+
+  local function rollPersonality(current, rank, boosted)
+    local playerId = tonumber(current.trainerId or current.id or current.playerId)
+    if playerId then
+      local threshold = Survey.shinyThreshold(rank)
+      for _ = 1, Survey.shinyChecks(chain, boosted) do
+        if math.random(0, 9999) < threshold then
+          local secret = tonumber(Catching.playerSecretId(current)) or math.floor(playerId / 65536)
+          local low = math.random(0, 65535)
+          local high = xor16(xor16(playerId % 65536, secret % 65536), xor16(low, math.random(0, 7)))
+          return high * 65536 + low
+        end
+      end
+    end
+    -- Preserve the native Gen III shiny chance when no forced check succeeds.
+    return math.random(0, 65535) * 65536 + math.random(0, 65535)
   end
 
   local function startTrace(current, row, automatic)
@@ -146,9 +157,8 @@ return function(mod)
       return distance >= 3 and Encounters.terrainAt(x, y) == mode
     end, 8, math.random)
     if not path then return false, "No signal nearby. Try another spot." end
-    if chainSpecies ~= row.species then clearChain() end
-    local encounter, potential, move = Survey.specimen(row, spans, chain, Pokemon, math.random)
-    encounter.personality = rollPersonality(current, encounter, row.rank)
+    local encounter, potential, move, boosted = Survey.specimen(row, spans, chain, Pokemon, math.random)
+    encounter.personality = rollPersonality(current, row.rank, boosted)
     local ability = Pokemon.abilityId(row.species, encounter.personality)
     trace = {
       map = current.map, mode = mode, species = row.species, path = path,
@@ -172,7 +182,7 @@ return function(mod)
     local rows = catalog(current)
     StartMenu.close(true)
     local screen = View.menu(rows, function(species)
-      return species == chainSpecies and chain or 0
+      return chain
     end, function(row)
       if not row then return false, "No wild species logged here." end
       if not row.known then return false, "See this Pokemon before tracking it." end
@@ -354,7 +364,7 @@ return function(mod)
   mod.events:on("battle.ended", function(event)
     if not trackedBattle then return end
     if event.result == "win" or event.result == "catch" then
-      chainSpecies, chain = trackedBattle, math.min(99, chain + 1)
+      chain = chain + 1
       showNotice("Chain: " .. chain)
     else
       clearChain()
