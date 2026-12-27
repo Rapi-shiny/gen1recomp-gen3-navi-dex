@@ -201,10 +201,10 @@ return function(mod)
   mod.hooks:wrap("ui.start_menu.items", function(next, activeGame, items)
     local original = next(activeGame, items)
     if type(original) ~= "table" then return original end
-    local hasDex, exit, regular, pokeNav = false, nil, false, nil
+    local hasDex, exit, regular, pokeNav, dexIndex = false, nil, false, nil, nil
     for i, item in ipairs(original) do
       if item.id == ID then return original end
-      if item.id == "pokedex" then hasDex = true end
+      if item.id == "pokedex" then hasDex, dexIndex = true, i end
       if item.id == "pokenav" then pokeNav = i end
       if item.id == "mods" then regular = true end
       if item.id == "exit" then exit = i end
@@ -212,7 +212,7 @@ return function(mod)
     if not (hasDex and regular and exit) then return original end
     local rows = {}
     for i, item in ipairs(original) do rows[i] = item end
-    table.insert(rows, pokeNav and (pokeNav + 1) or exit,
+    table.insert(rows, (pokeNav and (pokeNav + 1)) or (dexIndex and (dexIndex + 1)) or exit,
       { id = ID, label = "NAVI-DEX", onSelect = openScreen })
     return rows
   end)

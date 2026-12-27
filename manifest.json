@@ -1,14 +1,22 @@
 {
   "id": "hoenn_field_scout",
   "name": "Hoenn Navi-Dex",
-  "version": "0.1.22",
+  "version": "0.1.23",
   "api": 2,
   "entry": "main.lua",
   "profile": "content",
   "category": "GAMEPLAY",
-  "games": ["ruby", "sapphire", "emerald"],
+  "games": [
+    "ruby",
+    "sapphire",
+    "emerald",
+    "firered",
+    "leafgreen"
+  ],
   "game_version": ">=0.4.20",
-  "permissions": ["engine_internals"],
+  "permissions": [
+    "engine_internals"
+  ],
   "github": "Rapi-shiny/gen1recomp-hoenn-navi-dex",
-  "description": "A field tracker for Hoenn. Catalogue local Pokemon, follow hidden signals and build search ranks and encounter chains."
+  "description": "A field tracker for Gen III. Catalogue local Pokemon, follow hidden signals and build search ranks and encounter chains."
 }

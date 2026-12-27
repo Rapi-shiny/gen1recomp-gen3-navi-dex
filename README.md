@@ -1,6 +1,6 @@
 # Hoenn Navi-Dex
 
-Hoenn Navi-Dex adds a field radar to **Pokémon Ruby, Sapphire and Emerald** in Gen1Recomp Deluxe. It reads the encounter tables for your game and current area.
+Hoenn Navi-Dex adds a field radar to **Pokémon Ruby, Sapphire, Emerald, FireRed and LeafGreen** in Gen1Recomp Deluxe. It reads the encounter tables for your game and current area.
 
 ## Installation
 
@@ -55,8 +55,10 @@ The radar menu and field indicators draw at the window's resolution. Text uses t
 
 The entire Navi-Dex window, including its outer border and panels, follows the frame style selected in the game's options. Its background uses the game's native window fill color, with text and selection colors adjusted for readability.
 
-Headless tests use Gen1Recomp v0.4.20's encounter, event, and menu code with simulated maps and battles. Full playthroughs and in-game rendering across all three games still need verification.
+Headless tests use Gen1Recomp v0.4.20's encounter, event, and menu code with simulated maps and battles. Full playthroughs and in-game rendering across all five supported games still need verification.
 
 ## Publishing a release
 
 Bump the version in `manifest.json`, then run **Actions → Publish mod release** on `main`. The workflow builds the installable ZIP and attaches it to the release so Gen1Recomp can download it.
+
+In FireRed and LeafGreen, NAVI-DEX appears after the Pokédex because these games have no Poké-nav.
