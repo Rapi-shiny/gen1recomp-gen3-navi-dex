@@ -1,12 +1,12 @@
-# Hoenn Navi-Dex
+# Gen3 Navi-Dex
 
-Hoenn Navi-Dex adds a field radar to **Pokémon Ruby, Sapphire, Emerald, FireRed and LeafGreen** in Gen1Recomp Deluxe. It reads the encounter tables for your game and current area.
+Gen3 Navi-Dex adds a field radar to **Pokémon Ruby, Sapphire, Emerald, FireRed and LeafGreen** in Gen1Recomp Deluxe. It reads the encounter tables for your game and current area.
 
 ## Installation
 
 1. Use **Gen1Recomp Deluxe v0.4.20** or a newer compatible version.
-2. Download the ZIP from the [latest release](https://github.com/Rapi-shiny/gen1recomp-hoenn-navi-dex/releases/latest). In the launcher, open **MODS → Import mod .zip** and select the archive without extracting it.
-3. Enable **Hoenn Navi-Dex** for your game, then launch or restart it.
+2. Download the ZIP from the [latest release](https://github.com/Rapi-shiny/gen1recomp-gen3-navi-dex/releases/latest). In the launcher, open **MODS → Import mod .zip** and select the archive without extracting it.
+3. Enable **Gen3 Navi-Dex** for your game, then launch or restart it.
 
 The mod uses the `engine_internals` permission to read the terrain and trigger encounters through the game engine.
 
@@ -14,7 +14,7 @@ The mod uses the `engine_internals` permission to read the terrain and trigger e
 
 If you have v0.1.3 or earlier, remove it from the launcher, import the ZIP for v0.1.4 or later once, and re-enable the mod for your game.
 
-After that, open **MODS → Check for updates** in the launcher. Choose **Update** for **Hoenn Navi-Dex** when a newer version is available.
+After that, open **MODS → Check for updates** in the launcher. Choose **Update** for **Gen3 Navi-Dex** when a newer version is available.
 
 ## Tracking Pokémon
 
@@ -62,3 +62,5 @@ Headless tests use Gen1Recomp v0.4.20's encounter, event, and menu code with sim
 Bump the version in `manifest.json`, then run **Actions → Publish mod release** on `main`. The workflow builds the installable ZIP and attaches it to the release so Gen1Recomp can download it.
 
 In FireRed and LeafGreen, NAVI-DEX appears after the Pokédex because these games have no Poké-nav.
+
+The internal mod ID remains unchanged so existing installations and saves can receive updates.

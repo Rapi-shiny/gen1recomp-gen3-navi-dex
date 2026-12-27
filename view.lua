@@ -114,7 +114,7 @@ function View.menu(rows, chainFor, search, cancel, close, frameType, drawFrame, 
       -- Frame the entire window, including the title and controls.
       drawFrame(selectedFrame, 1, 1, 28, 18)
       box(g, colors.background, 8, 8, 224, 144)
-      printAt(g, white, "Hoenn Navi-Dex", 12, 8, nil, nil, normalFace)
+      printAt(g, white, "Gen3 Navi-Dex", 12, 8, nil, nil, normalFace)
       printAt(g, muted, string.format("%d caught / %d local", caught, #rows), 134, 10, 94, "right")
       printAt(g, aqua, "LOCAL SPECIES", 12, 19)
       -- Native frames use 8-pixel tiles and draw their border outside the content.

@@ -1,7 +1,7 @@
 {
   "id": "hoenn_field_scout",
-  "name": "Hoenn Navi-Dex",
-  "version": "0.1.23",
+  "name": "Gen3 Navi-Dex",
+  "version": "0.1.24",
   "api": 2,
   "entry": "main.lua",
   "profile": "content",
@@ -17,6 +17,6 @@
   "permissions": [
     "engine_internals"
   ],
-  "github": "Rapi-shiny/gen1recomp-hoenn-navi-dex",
+  "github": "Rapi-shiny/gen1recomp-gen3-navi-dex",
   "description": "A field tracker for Gen III. Catalogue local Pokemon, follow hidden signals and build search ranks and encounter chains."
 }
